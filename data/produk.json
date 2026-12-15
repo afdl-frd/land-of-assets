@@ -1,0 +1,173 @@
+{
+  "mlbb": {
+    "name": "Mobile Legends: Bang Bang",
+    "shortName": "MLBB",
+    "tabs": [
+      { "id": "akun", "label": "Akun Game", "icon": "fa-user-shield" },
+      { "id": "wdp", "label": "WDP (Weekly Pass)", "icon": "fa-crown" },
+      { "id": "diamond", "label": "Diamond", "icon": "fa-gem" }
+    ],
+    "accounts": [
+      {
+        "code": "ML-001",
+        "title": "Akun MLBB Legend Jhonson Aspirant Selena Kof Karina TF Roger KP Thamuz",
+        "rank": "Honor 28★",
+        "login": "Moonton (Take All Sepaket Gmail)",
+        "price": 650000,
+        "image": "asset/ml/1.jpeg",
+        "images": [
+          "asset/ml/1.jpeg"
+
+        ],
+        "specs": [
+          "User mid exp",
+          "Legend Jhonson Aspirant Selena",
+          "Kof Karina TF Roger KP Thamuz",
+          "Limit 8 CC 1 Deluxe 36",
+          "Recal ayam mewah"
+        ]
+      },
+      {
+        "code": "ML-002",
+        "title": "Akun MLBB HxH Harith Julian TF Roger Popol Kof Karina Cc Pharsa Natalia",
+        "rank": "Lagend IV",
+        "login": "Moonton (Bisa Ganti Email Langsung)",
+        "price": 650000,
+        "image": "asset/ml/2.jpeg",
+        "images": [
+          "asset/ml/2.jpeg"
+        ],
+        "specs": [
+          "Otw Terhormat III",
+          "Legend Gusion",
+          "HxH Harith Julian TF Roger Popol",
+          "Kof Karina Cc Pharsa Natalia",
+          "Limit 4 Deluxe 44",
+          "Recal tas2 biru ayam Snowman"
+
+        ]
+      },
+      {
+        "code": "ML-003",
+        "title": "Akun MLBB User jungler exp Legend Alucard Franco",
+        "login": "Moonton (Take All Aman 100%)",
+        "price": 1450000,
+        "image": "asset/ml/3.jpeg",
+        "images": [
+          "asset/ml/3.jpeg"
+        ],
+        "specs": [
+          "User jungler exp mmr wr oke",
+          "Legend Alucard Franco",
+          "Ducati Leo prime yz",
+          "Aspi 2 Sanrio 2 Kof 2 TF 2 kp 2",
+          "CC limit annual 15 deluxe 72"
+        ]
+      },
+      {
+        "code": "ML-004",
+        "title": "Legend Gusion Lunox Grand 22 exquisite 20 (allmewah)",
+        "rank": "glory 79★",
+        "login": "Moonton (Bisa Ganti Email Langsung)",
+        "price": 2305000,
+        "image": "asset/ml/4.jpeg",
+        "images": [
+          "asset/ml/4.jpeg"
+        ],
+        "specs": [
+          "Ex immo Otw Koljur I",
+          "Legend Gusion Lunox",
+          "Grand 22 exquisite 20 (allmewah)",
+          "Deluxe 91 SL rame mewah"
+
+        ]
+      }
+
+    ],
+    "wdp": [
+      {
+        "id": "wdp-1",
+        "title": "Weekly Diamond Pass (1x)",
+        "desc": "Total 220 Diamonds 80 langsung masuk dan 20 selama 7 hari klaim",
+        "price": 30500,
+        "badge": "Terlaris",
+        "image": "asset/wdp.jpeg"
+      }
+    ],    "diamonds": [
+      { "id": "ml-d1", "title": "5 Diamonds", "desc": "", "price": 2000 },
+      { "id": "ml-d2", "title": "12 Diamonds", "desc": "", "price": 4000 },
+      { "id": "ml-d3", "title": "19 Diamonds", "desc": "", "price": 7000 },
+      { "id": "ml-d4", "title": "28 Diamonds", "desc": "", "price": 10000 },
+      { "id": "ml-d5", "title": "44 Diamonds", "desc": "40 + 4 Bonus Diamonds", "price": 15000 },
+      { "id": "ml-d6", "title": "59 Diamonds", "desc": "50 + 9 Bonus Diamonds", "price": 20000 },
+      { "id": "ml-d7", "title": "85 Diamonds", "desc": "80 + 5 Bonus Diamonds", "price": 30000 },
+      { "id": "ml-d8", "title": "170 Diamonds", "desc": "160 + 10 Bonus Diamonds", "price": 60000 },
+      { "id": "ml-d9", "title": "240 Diamonds", "desc": "200 + 40 Bonus Diamonds", "price": 95000 },
+      { "id": "ml-d10", "title": "296 Diamonds", "desc": "280 + 19 Bonus Diamonds", "price": 110000 },
+      { "id": "ml-d11", "title": "408 Diamonds", "desc": "350 + 58 Bonus Diamonds", "price": 160000 },
+      { "id": "ml-d12", "title": "568 Diamonds", "desc": "550 + 18 Bonus Diamonds", "price": 220000 }
+    ]
+  },
+  "ff": {
+    "name": "Free Fire",
+    "shortName": "Free Fire",
+    "tabs": [
+      { "id": "akun", "label": "Akun Game", "icon": "fa-user-shield" },
+      { "id": "diamond", "label": "Diamond", "icon": "fa-gem" }
+    ],
+    "accounts": [
+      {
+        "code": "FF-001",
+        "title": "V228 b-pixel pain Minato Genji Evo 2 M60 sg2",
+        "login": "VK / Facebook (Data Polos Siap Kait)",
+        "price": 180000,
+        "image": "asset/ff/1.jpeg",
+        "images": [
+          "asset/ff/1.jpeg"
+        ],
+        "specs": [
+          "V228 b-pixel pain Minato Genji",
+          "Evo 2 M60 sg2",
+          "Ak paradox sg6 Doggy",
+          "Semi incu roff"
+        ]
+      }
+    ],
+    "diamonds": [
+      { "id": "ff-d1", "title": "5 Diamonds", "desc": "Top Up Cepat Via Player ID", "price": 1000 },
+      { "id": "ff-d2", "title": "12 Diamonds", "desc": "Top Up Cepat Via Player ID", "price": 2000 },
+      { "id": "ff-d3", "title": "50 Diamonds", "desc": "Top Up Cepat Via Player ID", "price": 7207 },
+      { "id": "ff-d4", "title": "70 Diamonds", "desc": "Top Up Cepat Via Player ID", "price": 9009 },
+      { "id": "ff-d5", "title": "140 Diamonds", "desc": "Top Up Cepat Via Player ID", "price": 18018 },
+      { "id": "ff-d6", "title": "355 Diamonds", "desc": "Top Up Cepat Via Player ID", "price": 45054 },
+      { "id": "ff-d7", "title": "720 Diamonds", "desc": "Top Up Cepat Via Player ID", "price": 90090 },
+      { "id": "ff-d8", "title": "1450 Diamonds", "desc": "Top Up Cepat Via Player ID", "price": 180180 },
+      { "id": "ff-d9", "title": "2180 Diamonds", "desc": "Top Up Cepat Via Player ID", "price": 270270 },
+      { "id": "ff-d10", "title": "3640 Diamonds", "desc": "Top Up Cepat Via Player ID", "price": 450450 },
+      { "id": "ff-d11", "title": "7290 Diamonds", "desc": "Top Up Cepat Via Player ID", "price": 900901 }
+    ]
+  },
+  "efootball": {
+    "name": "eFootball™",
+    "shortName": "eFootball",
+    "tabs": [
+      { "id": "akun", "label": "Akun Game", "icon": "fa-user-shield" }
+    ],
+    "accounts": [
+      {
+        "code": "EF-001",
+        "title": "Akun eFootball Squad Big Time & Epic Booster",
+        "login": "Konami ID (Take All Sepaket Email)",
+        "price": 250000,
+        "image": "asset/efb/1.jpeg",
+        "images": [
+          "asset/efb/1.jpeg"
+        ],
+        "specs": [
+          "SILOG 5 ",
+          "REG INDO"
+        ]
+      }
+    ]
+  }
+}

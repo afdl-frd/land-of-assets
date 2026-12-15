@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAND OF ASSETS</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            cosmic: {
+              950: '#070514',
+              900: '#0D0922',
+              850: '#130D31',
+              800: '#1B1344',
+              700: '#281C61',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #070514;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.22) 0px, transparent 52%),
+        radial-gradient(at 100% 0%, rgba(147, 51, 234, 0.18) 0px, transparent 52%),
+        radial-gradient(at 50% 100%, rgba(59, 130, 246, 0.12) 0px, transparent 55%);
+      color: #F8FAFC;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0D0922;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #281C61;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7C3AED;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-violet-600 selection:text-white">
+
+  <!-- ==================== HEADER / NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-cosmic-900/85 backdrop-blur-md border-b border-indigo-900/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+      
+      <!-- Area Logo Utama + Logo Tambahan Kampus -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <button onclick="goHome()" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center overflow-hidden shrink-0">
+            <img
+              src="asset/LOA.jpeg"
+              onerror="this.src='https://placehold.co/96x96/1E1B4B/A78BFA.png?text=LOA'"
+              alt="Logo LAND OF ASSETS"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-base sm:text-xl tracking-wide uppercase text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 block leading-none">
+              LAND OF ASSETS
+            </span>
+            <span class="text-[10px] sm:text-[11px] text-indigo-300/75 font-medium tracking-wider uppercase mt-0.5 block">
+              Top Up &amp; Game Accounts
+            </span>
+          </div>
+        </button>
+
+        <div class="h-8 w-px bg-indigo-800/70"></div>
+
+        <!-- LOGO KAMPUS -->
+        <div class="flex items-center gap-2" title="Partner / Logo Kampus">
+          <div class="w-14 h-14 sm:w-20 sm:h-20 flex items-center justify-center overflow-hidden shrink-0">
+            <img
+              src="asset/ubsi.png"
+              onerror="this.src='https://placehold.co/96x96/1E1B4B/60A5FA.png?text=UBSI'"
+              alt="Logo Kampus"
+              class="w-full h-full object-contain"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Kembali / Ganti Game -->
+      <div class="flex items-center gap-3">
+        <button id="headerBackBtn" onclick="goHome()" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-950/80 hover:bg-indigo-900 text-indigo-100 border border-indigo-700/60 text-xs font-semibold transition">
+          <i class="fa-solid fa-arrow-left text-[11px]"></i>
+          <span>Ganti Game</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: HALAMAN AWAL (PILIH GAME)                                   -->
+    <!-- =================================================================== -->
+    <section id="view-game-selector" class="animate-fade-up">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight mb-3">
+          Pilih Game Favoritmu
+        </h1>
+        <p class="text-indigo-200/70 text-sm sm:text-base leading-relaxed">
+          Pilih game yang kamu mainkan untuk melihat katalog akun siap pakai, Weekly Diamond Pass, maupun top up mata uang game resmi &amp; custom nominal.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Kartu 1: Mobile Legends (MLBB) -->
+        <button onclick="openGame('mlbb')" class="group text-left bg-cosmic-850 hover:bg-cosmic-800 border border-indigo-900/70 hover:border-purple-500/70 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-purple-950/70 flex flex-col">
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-cosmic-950">
+            <img
+              src="asset/logo-baru-mlbb.webp"
+              onerror="this.src='https://placehold.co/800x500/130D31/818CF8?text=Mobile+Legends'"
+              alt="Mobile Legends: Bang Bang"
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-cosmic-850 via-cosmic-850/30 to-transparent"></div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h2 class="font-display font-bold text-xl text-white group-hover:text-purple-300 transition-colors">
+                Mobile Legends: Bang Bang
+              </h2>
+              <p class="text-xs text-indigo-200/70 mt-1.5 leading-relaxed">
+                Tersedia Akun Sultan, Weekly Diamond Pass (WDP), Top Up Diamond kilat &amp; Custom Nominal.
+              </p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-indigo-900/70 flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-[11px] px-2.5 py-0.5 rounded-md bg-indigo-950 border border-indigo-800/60 text-indigo-200">Akun</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-md bg-indigo-950 border border-indigo-800/60 text-indigo-200">WDP</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-md bg-indigo-950 border border-indigo-800/60 text-indigo-200">Diamond</span>
+              </div>
+              <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600/25 to-purple-600/25 text-purple-300 group-hover:from-blue-600 group-hover:to-purple-600 group-hover:text-white flex items-center justify-center transition-all">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Kartu 2: Free Fire (FF) -->
+        <button onclick="openGame('ff')" class="group text-left bg-cosmic-850 hover:bg-cosmic-800 border border-indigo-900/70 hover:border-purple-500/70 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-purple-950/70 flex flex-col">
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-cosmic-950">
+            <img
+              src="asset/free fire.jpeg"
+              onerror="this.src='https://placehold.co/800x500/130D31/A78BFA?text=Free+Fire'"
+              alt="Free Fire"
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-cosmic-850 via-cosmic-850/30 to-transparent"></div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h2 class="font-display font-bold text-xl text-white group-hover:text-purple-300 transition-colors">
+                Free Fire
+              </h2>
+              <p class="text-xs text-indigo-200/70 mt-1.5 leading-relaxed">
+                Pilihan Akun Old / Evogun terverifikasi serta Top Up Diamond reguler &amp; custom via Player ID.
+              </p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-indigo-900/70 flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-[11px] px-2.5 py-0.5 rounded-md bg-indigo-950 border border-indigo-800/60 text-indigo-200">Akun</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-md bg-indigo-950 border border-indigo-800/60 text-indigo-200">Diamond</span>
+              </div>
+              <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600/25 to-purple-600/25 text-purple-300 group-hover:from-blue-600 group-hover:to-purple-600 group-hover:text-white flex items-center justify-center transition-all">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Kartu 3: eFootball -->
+        <button onclick="openGame('efootball')" class="group text-left bg-cosmic-850 hover:bg-cosmic-800 border border-indigo-900/70 hover:border-purple-500/70 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-purple-950/70 flex flex-col">
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-cosmic-950">
+            <img
+              src="asset/efootball.jpeg"
+              onerror="this.src='https://placehold.co/800x500/130D31/60A5FA?text=eFootball'"
+              alt="eFootball"
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-cosmic-850 via-cosmic-850/30 to-transparent"></div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h2 class="font-display font-bold text-xl text-white group-hover:text-purple-300 transition-colors">
+                eFootball™
+              </h2>
+              <p class="text-xs text-indigo-200/70 mt-1.5 leading-relaxed">
+                Pilihan Akun eFootball terverifikasi siap pakai untuk push divisi &amp; mabar.
+              </p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-indigo-900/70 flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-[11px] px-2.5 py-0.5 rounded-md bg-indigo-950 border border-indigo-800/60 text-indigo-200">Akun</span>
+              </div>
+              <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600/25 to-purple-600/25 text-purple-300 group-hover:from-blue-600 group-hover:to-purple-600 group-hover:text-white flex items-center justify-center transition-all">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </span>
+            </div>
+          </div>
+        </button>
+
+      </div>
+
+      <!-- Keunggulan Layanan -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10 pt-8 border-t border-indigo-900/60">
+        <div class="flex items-start gap-3.5 p-4 rounded-xl bg-cosmic-900/80 border border-indigo-900/60">
+          <div class="w-9 h-9 rounded-lg bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-white">Proses Cepat 1–5 Menit</h3>
+            <p class="text-xs text-indigo-200/65 mt-0.5">Pesanan langsung diproses setelah konfirmasi di WhatsApp.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3.5 p-4 rounded-xl bg-cosmic-900/80 border border-indigo-900/60">
+          <div class="w-9 h-9 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-white">100% Legal &amp; Bergaransi</h3>
+            <p class="text-xs text-indigo-200/65 mt-0.5">Top up resmi anti banned dan akun game aman terverifikasi.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3.5 p-4 rounded-xl bg-cosmic-900/80 border border-indigo-900/60">
+          <div class="w-9 h-9 rounded-lg bg-indigo-500/15 text-indigo-300 flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-whatsapp"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-white">Format Pesan Otomatis</h3>
+            <p class="text-xs text-indigo-200/65 mt-0.5">Pilih paket atau isi nominal custom, lalu langsung kirim ke WA.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: DETAIL KATALOG PER GAME                                     -->
+    <!-- =================================================================== -->
+    <section id="view-game-detail" class="hidden animate-fade-up space-y-6">
+      
+      <div class="bg-cosmic-850 border border-indigo-900/70 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <button onclick="goHome()" class="w-10 h-10 rounded-xl bg-indigo-950 hover:bg-indigo-900 border border-indigo-800/70 text-indigo-200 flex items-center justify-center shrink-0 transition" title="Kembali ke Pilih Game">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <div>
+            <div class="flex items-center gap-2 text-xs text-indigo-300/70 mb-1">
+              <button onclick="goHome()" class="hover:text-purple-400 transition">Pilih Game</button>
+              <i class="fa-solid fa-chevron-right text-[9px]"></i>
+              <span id="breadcrumbGameName" class="text-purple-400 font-medium">Mobile Legends</span>
+            </div>
+            <h1 id="detailGameTitle" class="font-display font-bold text-xl sm:text-2xl text-white">
+              Mobile Legends: Bang Bang
+            </h1>
+          </div>
+        </div>
+
+        <div id="categoryTabsContainer" class="flex items-center gap-1.5 bg-cosmic-950 p-1.5 rounded-xl border border-indigo-900/70 overflow-x-auto"></div>
+      </div>
+
+      <div id="categoryContentArea" class="animate-fade-up"></div>
+
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: HALAMAN DETAIL AKUN (FOTO PROPORSIONAL + KLIK UNTUK ZOOM)  -->
+    <!-- =================================================================== -->
+    <section id="view-account-detail" class="hidden animate-fade-up space-y-6">
+      
+      <div class="bg-cosmic-850 border border-indigo-900/70 rounded-2xl p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="backToAccountList()" class="px-3.5 py-2 rounded-xl bg-indigo-950 hover:bg-indigo-900 border border-indigo-800/70 text-indigo-100 text-xs font-semibold flex items-center gap-2 transition">
+            <i class="fa-solid fa-arrow-left text-[11px]"></i>
+            <span>Kembali ke Daftar Akun</span>
+          </button>
+          <div class="hidden sm:flex items-center gap-2 text-xs text-indigo-300/75">
+            <button onclick="goHome()" class="hover:text-purple-300 transition">Pilih Game</button>
+            <i class="fa-solid fa-chevron-right text-[9px]"></i>
+            <button onclick="backToAccountList()" id="accPageBreadcrumbGame" class="hover:text-purple-300 transition">MLBB</button>
+            <i class="fa-solid fa-chevron-right text-[9px]"></i>
+            <span id="accPageBreadcrumbCode" class="text-purple-300 font-mono font-semibold">#ML-001</span>
+          </div>
+        </div>
+        <span id="accPageCodeBadge" class="px-3 py-1 rounded-lg bg-gradient-to-r from-blue-600/25 to-purple-600/25 border border-purple-500/40 text-purple-300 font-mono text-xs font-semibold">
+          #ML-001
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Kolom Kiri: Galeri Foto Sesuai Rasio Asli + Klik untuk Zoom -->
+        <div class="lg:col-span-7 bg-cosmic-850 border border-indigo-900/70 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-indigo-200/80">
+            <span class="inline-flex items-center gap-1.5 font-medium">
+              <i class="fa-solid fa-magnifying-glass-plus text-purple-400"></i>
+              <span>Tekan foto untuk memperbesar &amp; zoom • Geser kiri/kanan untuk ganti foto</span>
+            </span>
+            <span id="galleryCounter" class="px-2.5 py-1 rounded-md bg-cosmic-950 border border-indigo-800/70 font-mono text-[11px] text-purple-300">
+              1 / 1
+            </span>
+          </div>
+
+          <!-- Viewport menyesuaikan ukuran/rasio foto aktif tanpa memotong gambar -->
+          <div id="galleryViewport"
+               class="relative w-full rounded-xl overflow-hidden bg-cosmic-950 border border-indigo-900/80 select-none cursor-zoom-in touch-pan-y">
+            <div id="galleryTrack" class="flex items-center w-full transition-transform duration-300 ease-out"></div>
+
+            <!-- Tombol Cepat Perbesar di Sudut Kanan Bawah -->
+            <button type="button" onclick="openImageZoomModal(currentGalleryIndex)" aria-label="Perbesar Foto"
+              class="absolute bottom-3 right-3 px-2.5 py-1.5 rounded-lg bg-cosmic-950/85 hover:bg-purple-600 border border-indigo-700/70 text-white text-xs font-medium flex items-center gap-1.5 backdrop-blur-sm transition shadow-lg">
+              <i class="fa-solid fa-expand text-[11px]"></i>
+              <span>Perbesar</span>
+            </button>
+
+            <button id="galleryPrevBtn" type="button" onclick="prevGallerySlide()" aria-label="Foto Sebelumnya"
+              class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-cosmic-950/80 hover:bg-indigo-900 border border-indigo-700/70 text-white flex items-center justify-center transition">
+              <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <button id="galleryNextBtn" type="button" onclick="nextGallerySlide()" aria-label="Foto Berikutnya"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-cosmic-950/80 hover:bg-indigo-900 border border-indigo-700/70 text-white flex items-center justify-center transition">
+              <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            <div id="galleryDots" class="flex items-center justify-center gap-2"></div>
+            <div id="galleryThumbnails" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 items-start"></div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Informasi & Spesifikasi Lengkap Akun -->
+        <div class="lg:col-span-5 bg-cosmic-850 border border-indigo-900/70 rounded-2xl p-5 sm:p-6 space-y-5">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span id="accPageRank" class="px-2.5 py-1 rounded-md bg-gradient-to-r from-blue-600/25 to-purple-600/25 border border-purple-500/40 text-purple-300 text-xs font-semibold">
+                Mythical Glory
+              </span>
+              <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
+                Tersedia
+              </span>
+            </div>
+            <h1 id="accPageTitle" class="font-display font-bold text-xl sm:text-2xl text-white leading-snug">
+              Judul Akun
+            </h1>
+            <p id="accPageLogin" class="text-xs sm:text-sm text-indigo-300/80 mt-2 flex items-center gap-2">
+              <i class="fa-solid fa-key text-purple-400 text-xs"></i>
+              <span>Login: Moonton</span>
+            </p>
+          </div>
+
+          <div class="bg-cosmic-900 border border-indigo-900/80 rounded-xl p-4 space-y-2.5">
+            <h2 class="text-xs font-semibold text-indigo-200 uppercase tracking-wider">
+              Spesifikasi &amp; Detail Akun
+            </h2>
+            <ul id="accPageSpecs" class="space-y-2.5 text-xs sm:text-sm text-indigo-100/90"></ul>
+          </div>
+
+          <div class="pt-3 border-t border-indigo-900/70 space-y-4">
+            <div class="flex items-baseline justify-between">
+              <span class="text-xs text-indigo-300/75">Harga Akun</span>
+              <span id="accPagePrice" class="font-display font-extrabold text-2xl text-white">Rp 0</span>
+            </div>
+
+            <button id="accPageOrderBtn"
+              class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-display font-bold text-sm shadow-lg shadow-purple-950/60 flex items-center justify-center gap-2 transition">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <span>Beli Akun Ini via WhatsApp</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-indigo-900/60 bg-cosmic-900/80 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-indigo-200/70">
+      <div class="flex items-center gap-3">
+        <img
+          src="asset/LOA.jpeg"
+          onerror="this.src='https://placehold.co/64x64/1E1B4B/A78BFA.png?text=LOA'"
+          alt="Logo LAND OF ASSETS"
+          class="w-6 h-6 object-cover rounded"
+        />
+        <span>
+          <strong class="font-display font-bold text-white uppercase tracking-wide">LAND OF ASSETS</strong> &copy; 2026. Seluruh hak cipta dilindungi.
+        </span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span>Metode Pembayaran: QRIS • DANA • GoPay • OVO • Transfer Bank</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL LIGHTBOX ZOOM FOTO AKUN ==================== -->
+  <div id="imageZoomModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex flex-col select-none">
+    <!-- Bar Kontrol Zoom Atas -->
+    <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 bg-cosmic-950/90 border-b border-indigo-900/60 z-10">
+      <div class="flex items-center gap-3">
+        <span id="zoomCounter" class="px-2.5 py-1 rounded-md bg-indigo-950 border border-indigo-800/80 font-mono text-xs text-purple-300">
+          1 / 1
+        </span>
+        <span class="hidden sm:inline text-xs text-indigo-200/75">
+          Gunakan tombol +/- atau scroll mouse untuk zoom, lalu geser untuk melihat detail
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="adjustZoom(-0.5)" title="Perkecil (Zoom Out)"
+          class="w-9 h-9 rounded-xl bg-indigo-950 hover:bg-indigo-900 border border-indigo-800/70 text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-magnifying-glass-minus text-xs"></i>
+        </button>
+        <span id="zoomLevelLabel" class="px-2.5 py-1 rounded-lg bg-cosmic-900 border border-indigo-800/70 font-mono text-xs text-white min-w-[54px] text-center">
+          100%
+        </span>
+        <button type="button" onclick="adjustZoom(0.5)" title="Perbesar (Zoom In)"
+          class="w-9 h-9 rounded-xl bg-indigo-950 hover:bg-indigo-900 border border-indigo-800/70 text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-magnifying-glass-plus text-xs"></i>
+        </button>
+        <button type="button" onclick="resetZoom()" title="Reset Ukuran"
+          class="px-3 h-9 rounded-xl bg-indigo-950 hover:bg-indigo-900 border border-indigo-800/70 text-indigo-200 hover:text-white text-xs font-semibold transition">
+          Reset
+        </button>
+        <button type="button" onclick="closeImageZoomModal()" title="Tutup"
+          class="w-9 h-9 rounded-xl bg-rose-600/80 hover:bg-rose-600 text-white flex items-center justify-center transition ml-1">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Area Tampilan Gambar Zoomable -->
+    <div id="zoomCanvas" class="relative flex-1 overflow-hidden flex items-center justify-center p-4 cursor-zoom-in touch-none">
+      <img
+        id="zoomTargetImg"
+        src=""
+        alt="Preview Zoom Foto Akun"
+        draggable="false"
+        class="max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-150 ease-out origin-center"
+      />
+
+      <!-- Tombol Navigasi Foto Sebelumnya / Berikutnya saat di dalam Zoom -->
+      <button id="zoomPrevBtn" type="button" onclick="prevZoomSlide(event)" aria-label="Foto Sebelumnya"
+        class="hidden absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-cosmic-950/85 hover:bg-indigo-900 border border-indigo-700/80 text-white flex items-center justify-center transition shadow-xl">
+        <i class="fa-solid fa-chevron-left text-sm"></i>
+      </button>
+      <button id="zoomNextBtn" type="button" onclick="nextZoomSlide(event)" aria-label="Foto Berikutnya"
+        class="hidden absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-cosmic-950/85 hover:bg-indigo-900 border border-indigo-700/80 text-white flex items-center justify-center transition shadow-xl">
+        <i class="fa-solid fa-chevron-right text-sm"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CHECKOUT / PESAN WHATSAPP ==================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-cosmic-850 border border-indigo-700/70 rounded-2xl max-w-md w-full p-6 shadow-2xl shadow-purple-950/60 animate-fade-up relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-indigo-950 hover:bg-indigo-900 text-indigo-300 hover:text-white flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="mb-5">
+        <span class="text-xs font-semibold text-purple-400 uppercase tracking-wider">Konfirmasi Pesanan</span>
+        <h3 id="modalTitle" class="font-display font-bold text-xl text-white mt-0.5">Detail Pembelian</h3>
+      </div>
+
+      <div class="bg-cosmic-900 border border-indigo-900/80 rounded-xl p-4 mb-4 space-y-2.5 text-sm">
+        <div class="flex justify-between">
+          <span class="text-indigo-300/70">Game</span>
+          <span id="modalGame" class="font-medium text-white">-</span>
+        </div>
+        <div class="flex justify-between gap-4">
+          <span class="text-indigo-300/70 shrink-0">Item</span>
+          <span id="modalItem" class="font-semibold text-purple-300 text-right">-</span>
+        </div>
+
+        <!-- Kontrol Jumlah Beli di Modal (Aktif khusus untuk WDP) -->
+        <div id="modalQtyRow" class="hidden pt-2 border-t border-indigo-900/70 flex items-center justify-between">
+          <span class="text-indigo-300/70">Jumlah Beli</span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="changeModalQty(-1)" class="w-7 h-7 rounded-lg bg-indigo-950 hover:bg-indigo-900 border border-indigo-700/80 text-white text-xs flex items-center justify-center transition">
+              <i class="fa-solid fa-minus text-[10px]"></i>
+            </button>
+            <span id="modalQtyValue" class="w-8 text-center font-display font-bold text-white text-sm">1</span>
+            <button type="button" onclick="changeModalQty(1)" class="w-7 h-7 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs flex items-center justify-center transition">
+              <i class="fa-solid fa-plus text-[10px]"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex justify-between pt-2 border-t border-indigo-900/80">
+          <span class="text-indigo-200 font-medium">Total Harga</span>
+          <span id="modalPrice" class="font-display font-bold text-base text-white">Rp 0</span>
+        </div>
+      </div>
+
+      <div id="modalIdFields" class="space-y-3 mb-4"></div>
+
+      <div class="mb-4">
+        <label class="block text-xs font-semibold text-indigo-200 mb-1.5">Metode Pembayaran</label>
+        <select id="modalPaymentMethod" onchange="updateWaMessagePreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-cosmic-900 border border-indigo-800 text-sm text-white focus:outline-none focus:border-purple-500">
+          <option value="QRIS (Semua E-Wallet & M-Banking)">QRIS (Semua E-Wallet &amp; M-Banking)</option>
+          <option value="DANA">DANA</option>
+          <option value="GoPay">GoPay</option>
+          <option value="OVO">OVO</option>
+          <option value="Transfer Bank BCA">Transfer Bank BCA</option>
+          <option value="Transfer Bank BRI / Mandiri">Transfer Bank BRI / Mandiri</option>
+        </select>
+      </div>
+
+      <div class="mb-5">
+        <div class="flex items-center justify-between mb-1">
+          <label class="text-xs font-semibold text-indigo-300/80">Pesan Otomatis ke WhatsApp:</label>
+          <span class="text-[11px] text-emerald-400">Siap kirim</span>
+        </div>
+        <textarea id="modalWaPreview" rows="5" readonly class="w-full p-3 rounded-xl bg-cosmic-950 border border-indigo-900/80 text-xs text-indigo-100/90 font-mono leading-relaxed focus:outline-none resize-none"></textarea>
+      </div>
+
+      <button onclick="sendToWhatsApp()" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-display font-bold text-sm shadow-lg shadow-purple-950/60 flex items-center justify-center gap-2 transition">
+        <i class="fa-brands fa-whatsapp text-lg"></i>
+        <span>Pesan Sekarang via WhatsApp</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-cosmic-800 border border-purple-500/50 text-white px-4 py-3 rounded-xl shadow-xl text-xs font-medium flex items-center gap-2.5 animate-fade-up">
+    <i class="fa-solid fa-circle-exclamation text-purple-400 text-sm"></i>
+    <span id="toastText">Pesan notifikasi</span>
+  </div>
+
+  <!-- ==================== KONFIGURASI & LOGIKA JAVASCRIPT ==================== -->
+  <script>
+    const NOMOR_WA_ADMIN = "6285184937435";
+    const NAMA_TOKO = "LAND OF ASSETS";
+    const JSON_DATA_PATH = "data/produk.json";
+
+    let STORE_DATA = null;
+    let activeGame = null;
+    let activeTab = null;
+    let currentOrder = null;
+
+    // Menyimpan jumlah (qty) per item WDP
+    let wdpQuantities = {};
+
+    let galleryImages = [];
+    let currentGalleryIndex = 0;
+
+    // State Zoom Lightbox
+    let zoomScale = 1;
+    let zoomPosX = 0;
+    let zoomPosY = 0;
+
+    async function loadStoreData() {
+      if (STORE_DATA) return STORE_DATA;
+      try {
+        const response = await fetch(JSON_DATA_PATH, { cache: "no-store" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        STORE_DATA = await response.json();
+        return STORE_DATA;
+      } catch (err) {
+        console.error("Gagal memuat data/produk.json:", err);
+        showToast("Gagal memuat daftar produk dari data/produk.json. Pastikan dijalankan lewat web server.");
+        return null;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadStoreData();
+      initGallerySwipe();
+      initZoomControls();
+    });
+
+    function showSection(sectionId) {
+      ["view-game-selector", "view-game-detail", "view-account-detail"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== sectionId);
+      });
+    }
+
+    function goHome() {
+      activeGame = null;
+      activeTab = null;
+      showSection("view-game-selector");
+      document.getElementById("headerBackBtn").classList.add("hidden");
+      document.getElementById("headerBackBtn").classList.remove("flex");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function openGame(gameKey) {
+      const data = await loadStoreData();
+      if (!data || !data[gameKey]) return;
+
+      activeGame = gameKey;
+      const gameInfo = data[gameKey];
+
+      showSection("view-game-detail");
+      document.getElementById("headerBackBtn").classList.remove("hidden");
+      document.getElementById("headerBackBtn").classList.add("flex");
+
+      document.getElementById("breadcrumbGameName").textContent = gameInfo.shortName;
+      document.getElementById("detailGameTitle").textContent = gameInfo.name;
+
+      const tabsContainer = document.getElementById("categoryTabsContainer");
+
+      if (gameInfo.tabs && gameInfo.tabs.length > 0) {
+        tabsContainer.classList.remove("hidden");
+        tabsContainer.innerHTML = gameInfo.tabs.map(t => `
+          <button onclick="switchCategoryTab('${t.id}')" id="cat-tab-${t.id}"
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition whitespace-nowrap">
+            <i class="fa-solid ${t.icon}"></i>
+            <span>${t.label}</span>
+          </button>
+        `).join("");
+
+        switchCategoryTab(activeTab && gameInfo.tabs.some(x => x.id === activeTab) ? activeTab : gameInfo.tabs[0].id);
+      } else {
+        tabsContainer.classList.add("hidden");
+        renderAccountsSection();
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function backToAccountList() {
+      if (!activeGame) {
+        goHome();
+        return;
+      }
+      activeTab = "akun";
+      openGame(activeGame);
+    }
+
+    function switchCategoryTab(tabId) {
+      activeTab = tabId;
+      const gameInfo = STORE_DATA[activeGame];
+
+      gameInfo.tabs.forEach(t => {
+        const btn = document.getElementById(`cat-tab-${t.id}`);
+        if (!btn) return;
+        if (t.id === tabId) {
+          btn.classList.add("bg-gradient-to-r", "from-blue-600", "to-purple-600", "text-white", "shadow");
+          btn.classList.remove("text-indigo-300/75", "hover:text-white");
+        } else {
+          btn.classList.remove("bg-gradient-to-r", "from-blue-600", "to-purple-600", "text-white", "shadow");
+          btn.classList.add("text-indigo-300/75", "hover:text-white");
+        }
+      });
+
+      if (tabId === "akun") {
+        renderAccountsSection();
+      } else if (tabId === "wdp") {
+        renderWdpSection(gameInfo.wdp || []);
+      } else if (tabId === "diamond") {
+        renderTopupGridSection(`Top Up Diamond ${gameInfo.shortName}`, gameInfo.diamonds || [], "Diamond", "Contoh: 500 Diamond atau 1000 Diamond");
+      }
+    }
+
+    // ==================== RENDER KONTEN: AKUN GAME (UKURAN FOTO SESUAI ASLI) ====================
+    function renderAccountsSection() {
+      const gameInfo = STORE_DATA[activeGame];
+      const accounts = gameInfo.accounts || [];
+      const container = document.getElementById("categoryContentArea");
+
+      const moreAccountsWaText = encodeURIComponent(
+        `Halo Admin *${NAMA_TOKO}*, saya ingin melihat pilihan akun *${gameInfo.name}* yang lebih banyak atau request spesifikasi akun tertentu.`
+      );
+      const moreAccountsWaUrl = `https://wa.me/${NOMOR_WA_ADMIN}?text=${moreAccountsWaText}`;
+
+      container.innerHTML = `
+        <div class="mb-4 flex items-center justify-between">
+          <div>
+            <h2 class="font-display font-bold text-lg text-white">Daftar Akun ${gameInfo.shortName} Tersedia</h2>
+            <p class="text-xs text-indigo-300/75">Klik foto atau tombol Detail untuk melihat ukuran penuh &amp; memperbesar foto.</p>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-indigo-950 border border-indigo-800/70 text-purple-300 font-medium">
+            ${accounts.length} Akun Ready
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+          ${accounts.map(acc => `
+            <div class="bg-cosmic-850 border border-indigo-900/70 hover:border-purple-500/60 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 group">
+              <div>
+                <!-- Wadah foto menyesuaikan proporsi/ukuran foto asli tanpa terpotong -->
+                <div onclick="openAccountDetailPage('${acc.code}')" class="relative w-full bg-cosmic-950 overflow-hidden cursor-pointer flex items-center justify-center">
+                  <img
+                    src="${acc.image}"
+                    onerror="this.src='https://placehold.co/800x450/130D31/A78BFA?text=${encodeURIComponent(acc.code)}'"
+                    alt="${acc.title}"
+                    class="w-full h-auto max-h-80 object-contain block group-hover:scale-[1.02] transition-transform duration-500"
+                  />
+                  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-cosmic-850/90 to-transparent"></div>
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-cosmic-950/90 backdrop-blur-sm border border-indigo-700/70 text-purple-300 font-mono text-[11px] font-semibold">
+                    #${acc.code}
+                  </span>
+                  <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-gradient-to-r from-blue-600/95 to-purple-600/95 text-white text-[11px] font-semibold">
+                    ${acc.rank}
+                  </span>
+                </div>
+
+                <div class="p-5">
+                  <h3 class="font-display font-bold text-base text-white leading-snug line-clamp-2">
+                    ${acc.title}
+                  </h3>
+                  <p class="text-xs text-indigo-300/75 mt-1.5 flex items-center gap-1.5">
+                    <i class="fa-solid fa-key text-purple-400/75 text-[11px]"></i>
+                    <span>${acc.login}</span>
+                  </p>
+
+                  <ul class="mt-3.5 pt-3.5 border-t border-indigo-900/70 space-y-1.5 text-xs text-indigo-100/85">
+                    ${(acc.specs || []).slice(0, 2).map(s => `
+                      <li class="flex items-start gap-2">
+                        <i class="fa-solid fa-check text-purple-400 mt-0.5 text-[11px]"></i>
+                        <span class="line-clamp-1">${s}</span>
+                      </li>
+                    `).join("")}
+                  </ul>
+                </div>
+              </div>
+
+              <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[11px] text-indigo-300/70 block">Harga</span>
+                  <span class="font-display font-bold text-lg text-white">${formatRupiah(acc.price)}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="openAccountDetailPage('${acc.code}')" class="px-3 py-2 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-indigo-200 border border-indigo-800/70 text-xs font-semibold transition">
+                    Detail
+                  </button>
+                  <button onclick="startOrderAccount('${acc.code}')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>Beli</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="mt-8 bg-gradient-to-r from-blue-950/80 via-indigo-950/90 to-purple-950/80 border border-purple-500/40 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-5 shadow-lg shadow-purple-950/40">
+          <div class="flex items-start sm:items-center gap-4 text-center sm:text-left">
+            <div class="hidden sm:flex w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-purple-600 text-white items-center justify-center shrink-0 shadow-md">
+              <i class="fa-brands fa-whatsapp text-2xl"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-white">
+                Ingin melihat akun lebih banyak atau request spek tertentu?
+              </h3>
+              <p class="text-xs sm:text-sm text-indigo-200/80 mt-1">
+                Stok akun kami selalu update setiap hari. Hubungi WhatsApp admin di bawah ini untuk katalog lengkapnya!
+              </p>
+            </div>
+          </div>
+          <a href="${moreAccountsWaUrl}" target="_blank" rel="noopener noreferrer"
+            class="w-full sm:w-auto px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shrink-0 shadow-lg shadow-emerald-950/50 transition">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span>Hubungi WA Admin</span>
+          </a>
+        </div>
+      `;
+    }
+
+    // ==================== RENDER KONTEN: WDP (DENGAN FOTO & TOMBOL +/-) ====================
+    function renderWdpSection(items) {
+      const container = document.getElementById("categoryContentArea");
+
+      items.forEach(item => {
+        if (!wdpQuantities[item.id] || wdpQuantities[item.id] < 1) {
+          wdpQuantities[item.id] = 1;
+        }
+      });
+
+      container.innerHTML = `
+        <div class="bg-cosmic-850 border border-indigo-900/70 rounded-2xl p-5 sm:p-6">
+          <div class="mb-5">
+            <h2 class="font-display font-bold text-lg text-white">Weekly Diamond Pass &amp; Membership</h2>
+            <p class="text-xs text-indigo-300/75 mt-0.5">Atur jumlah pembelian dengan tombol <strong>+</strong> / <strong>-</strong> untuk memesan lebih dari satu, total harga otomatis menyesuaikan.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${items.map(item => {
+              const qty = wdpQuantities[item.id] || 1;
+              const totalPrice = item.price * qty;
+              const fallbackImg = "https://placehold.co/800x450/130D31/A78BFA?text=Weekly+Diamond+Pass";
+
+              return `
+                <div class="bg-cosmic-900 border border-indigo-900/80 hover:border-purple-500/70 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 group">
+                  <div>
+                    <!-- Foto Produk WDP -->
+                    <div class="relative aspect-video w-full bg-cosmic-950 overflow-hidden">
+                      <img
+                        src="${item.image || fallbackImg}"
+                        onerror="this.src='${fallbackImg}'"
+                        alt="${item.title}"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div class="absolute inset-0 bg-gradient-to-t from-cosmic-900 via-transparent to-transparent"></div>
+                      ${item.badge ? `
+                        <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-md bg-purple-600/90 backdrop-blur-sm border border-purple-400/40 text-white text-[11px] font-semibold shadow">
+                          ${item.badge}
+                        </span>
+                      ` : ""}
+                      <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-cosmic-950/85 border border-indigo-700/70 text-purple-300 text-[11px] font-semibold flex items-center gap-1.5">
+                        <i class="fa-solid fa-crown text-amber-400"></i>
+                        <span>${formatRupiah(item.price)} / item</span>
+                      </span>
+                    </div>
+
+                    <div class="p-4 sm:p-5">
+                      <h3 class="font-display font-bold text-base text-white group-hover:text-purple-300 transition-colors">
+                        ${item.title}
+                      </h3>
+                      <p class="text-xs text-indigo-300/75 mt-1">${item.desc}</p>
+                    </div>
+                  </div>
+
+                  <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-indigo-900/80 space-y-3.5">
+                    <!-- Pengatur Jumlah (- / +) -->
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs text-indigo-300/80 font-medium">Jumlah Beli</span>
+                      <div class="flex items-center gap-2 bg-cosmic-950 p-1 rounded-xl border border-indigo-800/80">
+                        <button type="button" onclick="updateWdpCardQty('${item.id}', -1)" aria-label="Kurangi jumlah"
+                          class="w-7 h-7 rounded-lg bg-indigo-950 hover:bg-indigo-900 text-indigo-200 hover:text-white flex items-center justify-center transition">
+                          <i class="fa-solid fa-minus text-[11px]"></i>
+                        </button>
+                        <span id="wdp-qty-${item.id}" class="w-8 text-center font-display font-bold text-sm text-white">
+                          ${qty}
+                        </span>
+                        <button type="button" onclick="updateWdpCardQty('${item.id}', 1)" aria-label="Tambah jumlah"
+                          class="w-7 h-7 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white flex items-center justify-center transition">
+                          <i class="fa-solid fa-plus text-[11px]"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Total Harga & Tombol Beli -->
+                    <div class="flex items-center justify-between gap-3 pt-1">
+                      <div>
+                        <span class="text-[11px] text-indigo-300/70 block">Total Harga</span>
+                        <span id="wdp-total-${item.id}" class="font-display font-extrabold text-base sm:text-lg text-white">
+                          ${formatRupiah(totalPrice)}
+                        </span>
+                      </div>
+                      <button type="button" onclick="orderWdpItem('${item.id}')"
+                        class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-display font-bold text-xs flex items-center gap-1.5 shadow-md transition">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <span>Beli Sekarang</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          ${getCustomTopupCardHTML("WDP / Pass", "Contoh: 4x WDP atau Starlight Member")}
+        </div>
+      `;
+    }
+
+    function updateWdpCardQty(itemId, delta) {
+      const gameInfo = STORE_DATA[activeGame];
+      const item = (gameInfo?.wdp || []).find(w => w.id === itemId);
+      if (!item) return;
+
+      const currentQty = wdpQuantities[itemId] || 1;
+      const newQty = Math.max(1, currentQty + delta);
+      wdpQuantities[itemId] = newQty;
+
+      const qtyEl = document.getElementById(`wdp-qty-${itemId}`);
+      const totalEl = document.getElementById(`wdp-total-${itemId}`);
+      if (qtyEl) qtyEl.textContent = newQty;
+      if (totalEl) totalEl.textContent = formatRupiah(item.price * newQty);
+    }
+
+    function orderWdpItem(itemId) {
+      const gameInfo = STORE_DATA[activeGame];
+      const item = (gameInfo?.wdp || []).find(w => w.id === itemId);
+      if (!item) return;
+
+      const qty = wdpQuantities[itemId] || 1;
+
+      currentOrder = {
+        gameKey: activeGame,
+        gameName: gameInfo.name,
+        categoryType: "TOPUP",
+        categoryLabel: "WDP / Pass",
+        isWdp: true,
+        itemId: item.id,
+        baseTitle: item.title,
+        unitPrice: item.price,
+        qty: qty,
+        itemTitle: qty > 1 ? `${item.title} (${qty}x)` : item.title,
+        price: item.price * qty
+      };
+
+      openCheckoutModal();
+    }
+
+    // ==================== HALAMAN DETAIL AKUN + GALERI FOTO PROPORSIONAL & ZOOM ====================
+    function openAccountDetailPage(code) {
+      const gameInfo = STORE_DATA[activeGame];
+      const acc = (gameInfo.accounts || []).find(a => a.code === code);
+      if (!acc) return;
+
+      showSection("view-account-detail");
+      document.getElementById("headerBackBtn").classList.remove("hidden");
+      document.getElementById("headerBackBtn").classList.add("flex");
+
+      document.getElementById("accPageBreadcrumbGame").textContent = gameInfo.shortName;
+      document.getElementById("accPageBreadcrumbCode").textContent = `#${acc.code}`;
+      document.getElementById("accPageCodeBadge").textContent = `#${acc.code}`;
+      document.getElementById("accPageRank").textContent = acc.rank;
+      document.getElementById("accPageTitle").textContent = acc.title;
+      document.getElementById("accPageLogin").innerHTML = `<i class="fa-solid fa-key text-purple-400 text-xs"></i><span>Login: ${acc.login}</span>`;
+      document.getElementById("accPagePrice").textContent = formatRupiah(acc.price);
+
+      document.getElementById("accPageSpecs").innerHTML = (acc.specs || []).map(s => `
+        <li class="flex items-start gap-2.5">
+          <i class="fa-solid fa-circle-check text-purple-400 mt-1 text-xs shrink-0"></i>
+          <span>${s}</span>
+        </li>
+      `).join("");
+
+      document.getElementById("accPageOrderBtn").onclick = () => {
+        startOrderAccount(acc.code);
+      };
+
+      const rawImages = Array.isArray(acc.images) && acc.images.length > 0
+        ? acc.images
+        : [acc.image].filter(Boolean);
+      galleryImages = rawImages.length > 0
+        ? rawImages
+        : [`https://placehold.co/1000x560/130D31/A78BFA?text=${encodeURIComponent(acc.code)}`];
+      currentGalleryIndex = 0;
+
+      renderGallerySlides(acc.title);
+      updateGalleryPosition();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderGallerySlides(altTitle) {
+      const track = document.getElementById("galleryTrack");
+      const dots = document.getElementById("galleryDots");
+      const thumbs = document.getElementById("galleryThumbnails");
+      const prevBtn = document.getElementById("galleryPrevBtn");
+      const nextBtn = document.getElementById("galleryNextBtn");
+
+      // Setiap slide menyesuaikan rasio foto yang diunggah (w-full h-auto, tanpa crop)
+      track.innerHTML = galleryImages.map((imgUrl, idx) => `
+        <div class="w-full shrink-0 flex items-center justify-center bg-cosmic-950">
+          <img
+            src="${imgUrl}"
+            onerror="this.src='https://placehold.co/1000x560/130D31/A78BFA?text=Foto+${idx + 1}'"
+            alt="${altTitle} - Foto ${idx + 1}"
+            draggable="false"
+            class="w-full h-auto max-h-[75vh] object-contain block"
+          />
+        </div>
+      `).join("");
+
+      const hasMultiple = galleryImages.length > 1;
+      prevBtn.classList.toggle("hidden", !hasMultiple);
+      nextBtn.classList.toggle("hidden", !hasMultiple);
+
+      dots.innerHTML = hasMultiple ? galleryImages.map((_, idx) => `
+        <button onclick="goToGallerySlide(${idx})" aria-label="Slide ${idx + 1}"
+          id="gallery-dot-${idx}"
+          class="h-2 rounded-full transition-all duration-200 ${idx === 0 ? 'w-6 bg-purple-400' : 'w-2 bg-indigo-800 hover:bg-indigo-600'}">
+        </button>
+      `).join("") : "";
+
+      // Thumbnail juga mempertahankan rasio asli foto
+      thumbs.innerHTML = hasMultiple ? galleryImages.map((imgUrl, idx) => `
+        <button onclick="goToGallerySlide(${idx})" id="gallery-thumb-${idx}"
+          class="relative rounded-lg overflow-hidden bg-cosmic-950 border transition flex items-center justify-center ${idx === 0 ? 'border-purple-400 ring-2 ring-purple-500/30' : 'border-indigo-900/80 opacity-65 hover:opacity-100'}">
+          <img
+            src="${imgUrl}"
+            onerror="this.src='https://placehold.co/400x225/130D31/A78BFA?text=Foto+${idx + 1}'"
+            alt="Thumbnail ${idx + 1}"
+            draggable="false"
+            class="w-full h-auto max-h-24 object-contain block"
+          />
+        </button>
+      `).join("") : "";
+    }
+
+    function updateGalleryPosition() {
+      const track = document.getElementById("galleryTrack");
+      const counter = document.getElementById("galleryCounter");
+      track.style.transform = `translateX(-${currentGalleryIndex * 100}%)`;
+      counter.textContent = `${currentGalleryIndex + 1} / ${galleryImages.length}`;
+
+      galleryImages.forEach((_, idx) => {
+        const dot = document.getElementById(`gallery-dot-${idx}`);
+        const thumb = document.getElementById(`gallery-thumb-${idx}`);
+        if (dot) {
+          dot.className = idx === currentGalleryIndex
+            ? "h-2 w-6 rounded-full bg-purple-400 transition-all duration-200"
+            : "h-2 w-2 rounded-full bg-indigo-800 hover:bg-indigo-600 transition-all duration-200";
+        }
+        if (thumb) {
+          thumb.className = idx === currentGalleryIndex
+            ? "relative rounded-lg overflow-hidden bg-cosmic-950 border border-purple-400 ring-2 ring-purple-500/30 transition flex items-center justify-center"
+            : "relative rounded-lg overflow-hidden bg-cosmic-950 border border-indigo-900/80 opacity-65 hover:opacity-100 transition flex items-center justify-center";
+        }
+      });
+    }
+
+    function goToGallerySlide(index) {
+      if (galleryImages.length === 0) return;
+      currentGalleryIndex = (index + galleryImages.length) % galleryImages.length;
+      updateGalleryPosition();
+    }
+
+    function nextGallerySlide(e) {
+      if (e) e.stopPropagation();
+      goToGallerySlide(currentGalleryIndex + 1);
+    }
+
+    function prevGallerySlide(e) {
+      if (e) e.stopPropagation();
+      goToGallerySlide(currentGalleryIndex - 1);
+    }
+
+    // Gestur Geser & Klik untuk Membuka Zoom pada Galeri Foto
+    function initGallerySwipe() {
+      const viewport = document.getElementById("galleryViewport");
+      if (!viewport) return;
+
+      let startX = 0;
+      let startY = 0;
+      let isDragging = false;
+      const swipeThreshold = 45;
+      const clickThreshold = 8;
+
+      viewport.addEventListener("touchstart", (e) => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        isDragging = true;
+      }, { passive: true });
+
+      viewport.addEventListener("touchend", (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        if (e.target.closest("button")) return;
+
+        const endX = e.changedTouches[0].clientX;
+        const endY = e.changedTouches[0].clientY;
+        const diffX = endX - startX;
+        const diffY = endY - startY;
+
+        if (Math.abs(diffX) < clickThreshold && Math.abs(diffY) < clickThreshold) {
+          openImageZoomModal(currentGalleryIndex);
+        } else if (galleryImages.length > 1) {
+          if (diffX < -swipeThreshold) nextGallerySlide();
+          else if (diffX > swipeThreshold) prevGallerySlide();
+        }
+      }, { passive: true });
+
+      viewport.addEventListener("mousedown", (e) => {
+        if (e.target.closest("button")) return;
+        startX = e.clientX;
+        startY = e.clientY;
+        isDragging = true;
+      });
+
+      window.addEventListener("mouseup", (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        if (e.target.closest("button")) return;
+
+        const diffX = e.clientX - startX;
+        const diffY = e.clientY - startY;
+
+        if (Math.abs(diffX) < clickThreshold && Math.abs(diffY) < clickThreshold) {
+          openImageZoomModal(currentGalleryIndex);
+        } else if (galleryImages.length > 1) {
+          if (diffX < -swipeThreshold) nextGallerySlide();
+          else if (diffX > swipeThreshold) prevGallerySlide();
+        }
+      });
+    }
+
+    // ==================== LIGHTBOX ZOOM FOTO AKUN ====================
+    function openImageZoomModal(index) {
+      if (!galleryImages || galleryImages.length === 0) return;
+      currentGalleryIndex = (index + galleryImages.length) % galleryImages.length;
+      updateGalleryPosition();
+
+      const modal = document.getElementById("imageZoomModal");
+      const prevBtn = document.getElementById("zoomPrevBtn");
+      const nextBtn = document.getElementById("zoomNextBtn");
+
+      const hasMultiple = galleryImages.length > 1;
+      prevBtn.classList.toggle("hidden", !hasMultiple);
+      nextBtn.classList.toggle("hidden", !hasMultiple);
+
+      resetZoom();
+      updateZoomImageSource();
+      modal.classList.remove("hidden");
+    }
+
+    function closeImageZoomModal() {
+      document.getElementById("imageZoomModal").classList.add("hidden");
+      resetZoom();
+    }
+
+    function updateZoomImageSource() {
+      const img = document.getElementById("zoomTargetImg");
+      const counter = document.getElementById("zoomCounter");
+      img.src = galleryImages[currentGalleryIndex];
+      counter.textContent = `${currentGalleryIndex + 1} / ${galleryImages.length}`;
+    }
+
+    function prevZoomSlide(e) {
+      if (e) e.stopPropagation();
+      goToGallerySlide(currentGalleryIndex - 1);
+      resetZoom();
+      updateZoomImageSource();
+    }
+
+    function nextZoomSlide(e) {
+      if (e) e.stopPropagation();
+      goToGallerySlide(currentGalleryIndex + 1);
+      resetZoom();
+      updateZoomImageSource();
+    }
+
+    function adjustZoom(delta) {
+      zoomScale = Math.min(4, Math.max(1, +(zoomScale + delta).toFixed(2)));
+      if (zoomScale === 1) {
+        zoomPosX = 0;
+        zoomPosY = 0;
+      }
+      applyZoomTransform();
+    }
+
+    function resetZoom() {
+      zoomScale = 1;
+      zoomPosX = 0;
+      zoomPosY = 0;
+      applyZoomTransform();
+    }
+
+    function applyZoomTransform() {
+      const img = document.getElementById("zoomTargetImg");
+      const label = document.getElementById("zoomLevelLabel");
+      const canvas = document.getElementById("zoomCanvas");
+
+      img.style.transform = `translate(${zoomPosX}px, ${zoomPosY}px) scale(${zoomScale})`;
+      label.textContent = `${Math.round(zoomScale * 100)}%`;
+
+      if (zoomScale > 1) {
+        canvas.classList.remove("cursor-zoom-in");
+        canvas.classList.add("cursor-grab");
+      } else {
+        canvas.classList.remove("cursor-grab", "cursor-grabbing");
+        canvas.classList.add("cursor-zoom-in");
+      }
+    }
+
+    function initZoomControls() {
+      const canvas = document.getElementById("zoomCanvas");
+      if (!canvas) return;
+
+      let isPanning = false;
+      let startPanX = 0;
+      let startPanY = 0;
+      let movedDistance = 0;
+
+      // Zoom menggunakan scroll wheel mouse
+      canvas.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const step = e.deltaY < 0 ? 0.35 : -0.35;
+        adjustZoom(step);
+      }, { passive: false });
+
+      // Drag untuk menggeser foto saat posisi zoom > 1x (Mouse)
+      canvas.addEventListener("mousedown", (e) => {
+        if (e.target.closest("button")) return;
+        isPanning = true;
+        movedDistance = 0;
+        startPanX = e.clientX - zoomPosX;
+        startPanY = e.clientY - zoomPosY;
+        if (zoomScale > 1) {
+          canvas.classList.remove("cursor-grab");
+          canvas.classList.add("cursor-grabbing");
+        }
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!isPanning) return;
+        movedDistance += Math.abs(e.movementX) + Math.abs(e.movementY);
+        if (zoomScale > 1) {
+          zoomPosX = e.clientX - startPanX;
+          zoomPosY = e.clientY - startPanY;
+          applyZoomTransform();
+        }
+      });
+
+      window.addEventListener("mouseup", (e) => {
+        if (!isPanning) return;
+        isPanning = false;
+        if (zoomScale > 1) {
+          canvas.classList.remove("cursor-grabbing");
+          canvas.classList.add("cursor-grab");
+        }
+        // Klik singkat pada gambar untuk toggle 1x <-> 2x zoom
+        if (movedDistance < 6 && e.target.id === "zoomTargetImg") {
+          if (zoomScale === 1) adjustZoom(1);
+          else resetZoom();
+        }
+      });
+
+      // Touch pan / tap di layar sentuh saat zoom
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchMoved = false;
+
+      canvas.addEventListener("touchstart", (e) => {
+        if (e.target.closest("button") || e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX - zoomPosX;
+        touchStartY = e.touches[0].clientY - zoomPosY;
+        touchMoved = false;
+      }, { passive: true });
+
+      canvas.addEventListener("touchmove", (e) => {
+        if (e.touches.length !== 1) return;
+        touchMoved = true;
+        if (zoomScale > 1) {
+          zoomPosX = e.touches[0].clientX - touchStartX;
+          zoomPosY = e.touches[0].clientY - touchStartY;
+          applyZoomTransform();
+        }
+      }, { passive: true });
+
+      canvas.addEventListener("touchend", (e) => {
+        if (!touchMoved && e.target.id === "zoomTargetImg") {
+          if (zoomScale === 1) adjustZoom(1);
+          else resetZoom();
+        }
+      }, { passive: true });
+
+      // Tutup zoom dengan tombol ESC atau navigasi panah kiri/kanan
+      document.addEventListener("keydown", (e) => {
+        const modal = document.getElementById("imageZoomModal");
+        if (modal.classList.contains("hidden")) return;
+        if (e.key === "Escape") closeImageZoomModal();
+        else if (e.key === "ArrowLeft" && galleryImages.length > 1) prevZoomSlide();
+        else if (e.key === "ArrowRight" && galleryImages.length > 1) nextZoomSlide();
+        else if (e.key === "+" || e.key === "=") adjustZoom(0.5);
+        else if (e.key === "-") adjustZoom(-0.5);
+      });
+    }
+
+    function getCustomTopupCardHTML(categoryLabel, placeholderText) {
+      return `
+        <div class="mt-6 pt-6 border-t border-indigo-900/70">
+          <div class="bg-gradient-to-r from-blue-950/60 via-indigo-950/70 to-purple-950/60 border border-purple-500/40 rounded-xl p-4 sm:p-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-purple-300 uppercase tracking-wider mb-1">
+                  <i class="fa-solid fa-sliders"></i>
+                  <span>Custom Nominal / Jumlah Bebas</span>
+                </div>
+                <h3 class="font-display font-bold text-base text-white">
+                  Nominal yang kamu cari tidak ada di daftar?
+                </h3>
+                <p class="text-xs text-indigo-200/75 mt-0.5">
+                  Tulis jumlah ${categoryLabel} atau paket custom yang kamu inginkan, harga akan langsung dikonfirmasi admin di WhatsApp.
+                </p>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 lg:min-w-[420px]">
+                <input
+                  type="text"
+                  id="customNominalInput"
+                  placeholder="${placeholderText}"
+                  class="flex-1 px-3.5 py-2.5 rounded-xl bg-cosmic-950 border border-indigo-700/80 text-sm text-white placeholder-indigo-400/50 focus:outline-none focus:border-purple-400"
+                />
+                <button
+                  onclick="handleCustomTopupOrder('${categoryLabel}')"
+                  class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shrink-0 shadow-md transition">
+                  <i class="fa-brands fa-whatsapp text-base"></i>
+                  <span>Pesan Custom</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleCustomTopupOrder(categoryLabel) {
+      const inputEl = document.getElementById("customNominalInput");
+      const customValue = (inputEl?.value || "").trim();
+
+      if (!customValue) {
+        showToast(`Silakan isi jumlah custom ${categoryLabel} terlebih dahulu.`);
+        inputEl?.focus();
+        return;
+      }
+
+      startOrderTopup(categoryLabel, `Custom ${categoryLabel}: ${customValue}`, null);
+    }
+
+    function renderTopupGridSection(sectionTitle, items, categoryLabel, customPlaceholder) {
+      const container = document.getElementById("categoryContentArea");
+
+      container.innerHTML = `
+        <div class="bg-cosmic-850 border border-indigo-900/70 rounded-2xl p-5 sm:p-6">
+          <div class="mb-5">
+            <h2 class="font-display font-bold text-lg text-white">${sectionTitle}</h2>
+            <p class="text-xs text-indigo-300/75 mt-0.5">Pilih nominal paket di bawah ini atau gunakan fitur Custom Nominal di bagian bawah.</p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4">
+            ${items.map(item => `
+              <button onclick="startOrderTopup('${categoryLabel}', '${item.title}', ${item.price})"
+                class="text-left bg-cosmic-900 hover:bg-cosmic-800 border border-indigo-900/80 hover:border-purple-500 rounded-xl p-4 flex flex-col justify-between transition-all duration-200 group relative">
+                ${item.badge ? `<span class="absolute top-3 right-3 px-2 py-0.5 rounded bg-purple-500/20 border border-purple-500/40 text-purple-300 text-[10px] font-semibold">${item.badge}</span>` : ""}
+                <div>
+                  <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600/20 to-purple-600/20 text-purple-300 group-hover:from-blue-600 group-hover:to-purple-600 group-hover:text-white flex items-center justify-center mb-3 transition-all">
+                    <i class="fa-solid fa-gem text-sm"></i>
+                  </div>
+                  <div class="font-display font-bold text-sm sm:text-base text-white group-hover:text-purple-300 transition-colors">
+                    ${item.title}
+                  </div>
+                  <div class="text-[11px] text-indigo-300/70 mt-0.5">${item.desc}</div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-indigo-900/80 flex items-center justify-between">
+                  <span class="font-display font-bold text-sm text-white">${formatRupiah(item.price)}</span>
+                  <span class="text-xs text-purple-400 group-hover:translate-x-0.5 transition-transform">
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </span>
+                </div>
+              </button>
+            `).join("")}
+          </div>
+
+          ${getCustomTopupCardHTML(categoryLabel, customPlaceholder)}
+        </div>
+      `;
+    }
+
+    function startOrderAccount(code) {
+      const gameInfo = STORE_DATA[activeGame];
+      const acc = (gameInfo.accounts || []).find(a => a.code === code);
+      if (!acc) return;
+
+      currentOrder = {
+        gameKey: activeGame,
+        gameName: gameInfo.name,
+        categoryType: "ACCOUNT",
+        itemTitle: `${acc.title} (Kode: #${acc.code})`,
+        price: acc.price,
+        accountCode: acc.code
+      };
+
+      openCheckoutModal();
+    }
+
+    function startOrderTopup(categoryLabel, itemTitle, price) {
+      const gameInfo = STORE_DATA[activeGame];
+
+      currentOrder = {
+        gameKey: activeGame,
+        gameName: gameInfo.name,
+        categoryType: "TOPUP",
+        categoryLabel: categoryLabel,
+        isWdp: false,
+        itemTitle: itemTitle,
+        price: price
+      };
+
+      openCheckoutModal();
+    }
+
+    function changeModalQty(delta) {
+      if (!currentOrder || !currentOrder.isWdp) return;
+
+      const newQty = Math.max(1, (currentOrder.qty || 1) + delta);
+      currentOrder.qty = newQty;
+      currentOrder.price = currentOrder.unitPrice * newQty;
+      currentOrder.itemTitle = newQty > 1
+        ? `${currentOrder.baseTitle} (${newQty}x)`
+        : currentOrder.baseTitle;
+
+      if (currentOrder.itemId) {
+        wdpQuantities[currentOrder.itemId] = newQty;
+        const cardQtyEl = document.getElementById(`wdp-qty-${currentOrder.itemId}`);
+        const cardTotalEl = document.getElementById(`wdp-total-${currentOrder.itemId}`);
+        if (cardQtyEl) cardQtyEl.textContent = newQty;
+        if (cardTotalEl) cardTotalEl.textContent = formatRupiah(currentOrder.price);
+      }
+
+      document.getElementById("modalQtyValue").textContent = newQty;
+      document.getElementById("modalItem").textContent = currentOrder.itemTitle;
+      document.getElementById("modalPrice").textContent = formatRupiah(currentOrder.price);
+      updateWaMessagePreview();
+    }
+
+    function openCheckoutModal() {
+      if (!currentOrder) return;
+
+      document.getElementById("modalGame").textContent = currentOrder.gameName;
+      document.getElementById("modalItem").textContent = currentOrder.itemTitle;
+      document.getElementById("modalPrice").textContent =
+        currentOrder.price !== null ? formatRupiah(currentOrder.price) : "Konfirmasi Admin via WA";
+
+      const qtyRow = document.getElementById("modalQtyRow");
+      if (currentOrder.isWdp) {
+        qtyRow.classList.remove("hidden");
+        document.getElementById("modalQtyValue").textContent = currentOrder.qty || 1;
+      } else {
+        qtyRow.classList.add("hidden");
+      }
+
+      const idFieldsContainer = document.getElementById("modalIdFields");
+
+      if (currentOrder.categoryType === "ACCOUNT") {
+        idFieldsContainer.innerHTML = "";
+        idFieldsContainer.classList.add("hidden");
+      } else {
+        idFieldsContainer.classList.remove("hidden");
+        if (currentOrder.gameKey === "mlbb") {
+          idFieldsContainer.innerHTML = `
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="col-span-2">
+                <label class="block text-xs font-semibold text-indigo-200 mb-1">User ID MLBB *</label>
+                <input type="text" id="inputUserId" oninput="updateWaMessagePreview()" placeholder="Contoh: 123456789"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-cosmic-900 border border-indigo-800 text-sm text-white focus:outline-none focus:border-purple-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-indigo-200 mb-1">Zone ID *</label>
+                <input type="text" id="inputZoneId" oninput="updateWaMessagePreview()" placeholder="2024"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-cosmic-900 border border-indigo-800 text-sm text-white focus:outline-none focus:border-purple-500" />
+              </div>
+            </div>
+          `;
+        } else {
+          idFieldsContainer.innerHTML = `
+            <div>
+              <label class="block text-xs font-semibold text-indigo-200 mb-1">Player ID Free Fire *</label>
+              <input type="text" id="inputUserId" oninput="updateWaMessagePreview()" placeholder="Contoh: 239481920"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cosmic-900 border border-indigo-800 text-sm text-white focus:outline-none focus:border-purple-500" />
+            </div>
+          `;
+        }
+      }
+
+      updateWaMessagePreview();
+      document.getElementById("checkoutModal").classList.remove("hidden");
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById("checkoutModal").classList.add("hidden");
+    }
+
+    function buildWhatsAppMessage() {
+      if (!currentOrder) return "";
+      const payment = document.getElementById("modalPaymentMethod").value;
+      const priceText = currentOrder.price !== null
+        ? formatRupiah(currentOrder.price)
+        : "Mohon info total harga (Pesanan Custom)";
+
+      if (currentOrder.categoryType === "ACCOUNT") {
+        return `Halo Admin *${NAMA_TOKO}*, saya ingin membeli Akun Game berikut:\n\n` +
+               `• *Game:* ${currentOrder.gameName}\n` +
+               `• *Akun:* ${currentOrder.itemTitle}\n` +
+               `• *Harga:* ${priceText}\n` +
+               `• *Pembayaran:* ${payment}\n\n` +
+               `Apakah stok akun ini masih tersedia? Mohon info detail pembayarannya ya.`;
+      } else {
+        const userId = (document.getElementById("inputUserId")?.value || "").trim() || "-";
+        const zoneId = (document.getElementById("inputZoneId")?.value || "").trim();
+        const idFormatted = currentOrder.gameKey === "mlbb"
+          ? `${userId} (${zoneId || "-"})`
+          : userId;
+
+        const qtyLine = currentOrder.isWdp
+          ? `• *Jumlah:* ${currentOrder.qty}x (${formatRupiah(currentOrder.unitPrice)} / item)\n`
+          : "";
+
+        return `Halo Admin *${NAMA_TOKO}*, saya ingin melakukan pemesanan:\n\n` +
+               `• *Game:* ${currentOrder.gameName}\n` +
+               `• *Produk:* ${currentOrder.itemTitle}\n` +
+               qtyLine +
+               `• *ID Akun:* ${idFormatted}\n` +
+               `• *Total Harga:* ${priceText}\n` +
+               `• *Pembayaran:* ${payment}\n\n` +
+               `Mohon segera diproses ya admin, terima kasih!`;
+      }
+    }
+
+    function updateWaMessagePreview() {
+      const msg = buildWhatsAppMessage();
+      document.getElementById("modalWaPreview").value = msg;
+    }
+
+    function sendToWhatsApp() {
+      if (!currentOrder) return;
+
+      if (currentOrder.categoryType === "TOPUP") {
+        const userId = (document.getElementById("inputUserId")?.value || "").trim();
+        if (!userId) {
+          showToast("Silakan masukkan ID akun game kamu terlebih dahulu.");
+          document.getElementById("inputUserId")?.focus();
+          return;
+        }
+        if (currentOrder.gameKey === "mlbb") {
+          const zoneId = (document.getElementById("inputZoneId")?.value || "").trim();
+          if (!zoneId) {
+            showToast("Silakan masukkan Zone ID MLBB kamu terlebih dahulu.");
+            document.getElementById("inputZoneId")?.focus();
+            return;
+          }
+        }
+      }
+
+      const finalMessage = buildWhatsAppMessage();
+      const waLink = `https://wa.me/${6285184937435}?text=${encodeURIComponent(finalMessage)}`;
+      window.open(waLink, "_blank", "noopener,noreferrer");
+      closeCheckoutModal();
+    }
+
+    function formatRupiah(num) {
+      return "Rp " + num.toLocaleString("id-ID");
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastText").textContent = text;
+      toast.classList.remove("hidden");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
